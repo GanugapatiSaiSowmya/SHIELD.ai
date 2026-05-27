@@ -1,16 +1,51 @@
-# React + Vite
+# SHIELD.ai Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the web-based client interface for **SHIELD.ai**, a privacy and personal safety application designed for women. It is built using **React 19**, **Vite**, **Tailwind CSS v4**, and **Framer Motion** for smooth, responsive animations.
 
-Currently, two official plugins are available:
+## Core Interface Modules
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. **Upload Guard**: Upload photos to inspect them. It reports deepfake risk metrics, extracts embedded GPS coordinates, strips metadata, and applies adversarial noise layers to secure photos before uploading them to social media.
+2. **Takedown Portal**: Generates formal platform complaints, cyber police filings, and legal briefs to expedite the removal of unauthorized or altered images online.
+3. **Guardian SOS**: A fast trigger dashboard that alerts trusted contacts with emergency messages.
+4. **Stealth Settings**: Allows configuring decoy modes. If a user is forced to open the app, it can display a fully functional "Decoy" page (such as a calculator skin) to hide the underlying safety platform.
+5. **Face Verification**: Integrates webcam-based face enrollment and verification as an additional layer of access control.
 
-## React Compiler
+## Installation & Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Navigate to the frontend directory**:
+   ```bash
+   cd frontend
+   ```
 
-## Expanding the ESLint configuration
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3. **Configure Environment Variables**:
+   Copy `.env.example` to `.env` to configure your API backend connection:
+   ```bash
+   copy .env.example .env
+   ```
+
+4. **Start the Development Server**:
+   ```bash
+   npm run dev
+   ```
+   The application will run locally at `http://localhost:5173`.
+
+## Commands Reference
+
+- **Development Server**: `npm run dev` (starts Vite dev server)
+- **Production Build**: `npm run build` (compiles and bundles the application to `dist/` directory)
+- **Preview Production Build**: `npm run preview` (runs the compiled bundle locally)
+- **Linting**: `npm run lint` (runs ESLint checks on Javascript files)
+
+## Project Structure
+
+- `src/components/`: Reusable components (buttons, layout wrappers, headers, sidebar, decoy interfaces)
+- `src/context/`: Global contexts for Application Theme (Dark/Light/Cyberpunk) and Toast notifications
+- `src/modules/`: Individual feature layouts (GuardianSOS, Settings, SupportHub, Takedown, UploadGuard)
+- `src/pages/`: Main page routes (AuthPage, FaceVerify, Landing)
+- `src/utils/`: Mock data and UI utility helper functions
+

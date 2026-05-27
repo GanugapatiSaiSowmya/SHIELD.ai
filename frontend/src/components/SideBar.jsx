@@ -3,8 +3,8 @@ import { Shield, Scale, ShieldAlert, Settings, LifeBuoy } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "guard", label: "Upload Guard" },
-  { id: "takedown", label: "Takedown" },
-  { id: "sos", label: "Guardian SOS" },
+  { id: "takedown", label: "Takedown" }, // Tag will be added here
+  { id: "sos", label: "Trusted Contacts" },
   { id: "support", label: "Support Hub" },
   { id: "settings", label: "Settings" },
 ];
@@ -38,8 +38,12 @@ function ShieldIcon({ size = 16 }) {
 export default function Sidebar({ active, onNavigate }) {
   return (
     <nav
-      className="w-[220px] shrink-0 flex flex-col border-r border-white/5 py-6"
-      style={{ background: "rgba(10, 17, 26, 0.6)", backdropFilter: "blur(24px)" }}
+      className="w-[220px] shrink-0 flex flex-col py-6"
+      style={{
+        borderRight: "1px solid var(--border-subtle)",
+        background: "var(--glass-bg)",
+        backdropFilter: "blur(24px)",
+      }}
     >
       {/* Label */}
       <motion.div
@@ -50,7 +54,7 @@ export default function Sidebar({ active, onNavigate }) {
         style={{
           fontSize: "9px",
           letterSpacing: "0.25em",
-          color: "#475569",
+          color: "var(--slate-500)",
           fontWeight: 600,
           fontFamily: "monospace",
         }}
@@ -85,17 +89,17 @@ export default function Sidebar({ active, onNavigate }) {
               className="relative flex items-center gap-3 w-full text-left border-none cursor-pointer"
               style={{
                 padding: "12px 20px",
-                color: isActive ? "#2dd4bf" : "#64748b",
+                color: isActive ? "var(--mint)" : "var(--slate-500)",
                 background: isActive
-                  ? "linear-gradient(90deg, transparent, rgba(45,212,191,0.07) 40%, rgba(45,212,191,0.12))"
+                  ? "linear-gradient(90deg, transparent, var(--mint-dim) 40%, var(--mint-glow))"
                   : "transparent",
                 transition: "color 0.15s, background 0.15s",
               }}
               onMouseEnter={(e) => {
-                if (!isActive) e.currentTarget.style.color = "#94a3b8";
+                if (!isActive) e.currentTarget.style.color = "var(--slate-400)";
               }}
               onMouseLeave={(e) => {
-                if (!isActive) e.currentTarget.style.color = "#64748b";
+                if (!isActive) e.currentTarget.style.color = "var(--slate-500)";
               }}
             >
               {/* Right border line */}
@@ -109,8 +113,8 @@ export default function Sidebar({ active, onNavigate }) {
                     bottom: 0,
                     width: "2px",
                     borderRadius: "2px 0 0 2px",
-                    background: "#2dd4bf",
-                    boxShadow: "0 0 8px rgba(45,212,191,0.6)",
+                    background: "var(--mint)",
+                    boxShadow: "0 0 8px var(--mint-glow)",
                   }}
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
@@ -120,21 +124,42 @@ export default function Sidebar({ active, onNavigate }) {
               <Icon
                 size={16}
                 strokeWidth={isActive ? 2.5 : 1.8}
-                style={{ color: isActive ? "#2dd4bf" : "#475569", flexShrink: 0 }}
+                style={{ color: isActive ? "var(--mint)" : "var(--slate-500)", flexShrink: 0 }}
               />
 
-              {/* Label */}
-              <span
-                style={{
-                  fontFamily: "monospace",
-                  fontSize: "11px",
-                  letterSpacing: "0.12em",
-                  fontWeight: 600,
-                  color: isActive ? "#2dd4bf" : "inherit",
-                }}
-              >
-                {item.label.toUpperCase()}
-              </span>
+              {/* Label Wrapper */}
+              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                <span
+                  style={{
+                    fontFamily: "monospace",
+                    fontSize: "11px",
+                    letterSpacing: "0.12em",
+                    fontWeight: 600,
+                    color: isActive ? "var(--mint)" : "inherit",
+                  }}
+                >
+                  {item.label.toUpperCase()}
+                </span>
+
+                {/* Beta Tag */}
+                {item.id === "takedown" && (
+                  <span
+                    style={{
+                      fontSize: "8px",
+                      fontFamily: "monospace",
+                      background: "var(--mint-dim)",
+                      color: "var(--mint)",
+                      border: "1px solid var(--mint-glow)",
+                      padding: "1px 4px",
+                      borderRadius: "4px",
+                      fontWeight: 800,
+                      letterSpacing: "0.05em"
+                    }}
+                  >
+                    BETA
+                  </span>
+                )}
+              </div>
             </motion.button>
           );
         })}
@@ -144,8 +169,8 @@ export default function Sidebar({ active, onNavigate }) {
       <div
         className="mx-5 mt-6 p-4 rounded-lg"
         style={{
-          border: "1px solid rgba(45,212,191,0.1)",
-          background: "rgba(18, 28, 42, 0.8)",
+          border: "1px solid var(--border-subtle)",
+          background: "var(--bg-midnight-light)",
         }}
       >
         <motion.div
@@ -157,7 +182,7 @@ export default function Sidebar({ active, onNavigate }) {
           <p
             style={{
               fontSize: "10px",
-              color: "#475569",
+              color: "var(--slate-500)",
               lineHeight: 1.6,
               fontWeight: 500,
               margin: 0,

@@ -26,7 +26,7 @@ const MODULES = {
 const PAGE_SUBTITLES = {
   guard:    "Check a photo before you post it",
   takedown: "Take down fake content and build your case",
-  sos:      "Alert your trusted people if you need help",
+  sos:      "Alert your trusted contacts if you need help", // Renamed from people to contacts
   support:  "Learn, get help, and access resources",
   settings: "Configure stealth, safety, and view logs",
 };
@@ -37,14 +37,25 @@ function Dashboard({ onLogout, onDecoyToggle }) {
   const currentNav   = NAV_ITEMS.find(n => n.id === active);
 
   return (
-      <div className="cyber-grid min-h-screen flex flex-col overflow-hidden">
+    <div className="cyber-grid min-h-screen flex flex-col overflow-hidden">
       <Header onLogout={onLogout} onDecoyToggle={onDecoyToggle} />
 
-      <div style={{ maxWidth: 1400, width: "100%", margin: "0 auto", display: "flex", flex: 1, position: "relative", overflow: "hidden" }}>
+      {/* Container holding Sidebar and Main Module */}
+      <div style={{ 
+        maxWidth: 1400, 
+        width: "100%", 
+        margin: "0 auto", 
+        display: "flex", 
+        gap: 40, // Adds space between the Sidebar and the Module
+        flex: 1, 
+        position: "relative", 
+        overflow: "hidden" 
+      }}>
         <Sidebar active={active} onNavigate={setActive} />
+        
         <main className="flex-1 px-10 py-12 overflow-y-auto relative">
           <div style={{ marginBottom: 32 }}>
-            <div className="mono" style={{ fontSize: 24, fontWeight: 700, letterSpacing: 1.5, color: "#fff" }}>
+            <div className="mono" style={{ fontSize: 24, fontWeight: 700, letterSpacing: 1.5, color: "var(--text-heading)" }}>
               {currentNav?.label.toUpperCase()}
             </div>
             <div style={{ fontSize: 13, color: "var(--slate-400)", marginTop: 8 }}>{PAGE_SUBTITLES[active]}</div>
@@ -71,13 +82,9 @@ function Dashboard({ onLogout, onDecoyToggle }) {
 
 function AppRoutes() {
   const [page, setPage] = useState("loading");
+  
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (token) {
-      setPage("dashboard");
-    } else {
-      setPage("landing");
-    }
+    setPage("landing");
   }, []);
 
   const handleLoginSuccess = () => {
@@ -98,7 +105,6 @@ function AppRoutes() {
   };
 
   const handleDecoyUnlock = (level, newToken) => {
-    // Since decoy is only triggered manually from dashboard, just return to it.
     setPage("dashboard");
   };
 

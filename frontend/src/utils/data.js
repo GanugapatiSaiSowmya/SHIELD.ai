@@ -1,7 +1,7 @@
 export const NAV_ITEMS = [
   { id: "guard",    icon: "🛡️", label: "Upload Guard"    },
   { id: "takedown", icon: "⚖️", label: "Takedown Manager" },
-  { id: "sos",      icon: "🆘", label: "Guardian SOS"    },
+  { id: "sos",      icon: "🆘", label: "Trusted Contacts" },
   { id: "support",  icon: "❓", label: "Support Hub"     },
   { id: "settings", icon: "⚙️", label: "Settings"        },
 ];
@@ -45,10 +45,6 @@ export const SUPPORT_FAQS = [
     answer: "Upload Guard uses advanced AI and image analysis to scan photos for sensitive content, personal identifiers, and metadata before you share them. It checks for faces, location data, license plates, and other information that could compromise your privacy. You get a risk assessment and recommendations before posting anywhere online.",
   },
   {
-    question: "What does Safety Audit do?",
-    answer: "Safety Audit continuously monitors the internet to find where your photos might have been shared without your consent. It searches across social media, image hosting sites, forums, and other platforms. When matches are found, it gives you the location, risk level, and evidence so you can take action.",
-  },
-  {
     question: "Can I actually remove content from websites?",
     answer: "Yes. The Takedown module helps you file removal requests with platforms. It provides templates for DMCA (Digital Millennium Copyright Act) takedowns, platform reporting forms, and guides for different sites. We also help you document your case and track the status of each removal request.",
   },
@@ -57,8 +53,8 @@ export const SUPPORT_FAQS = [
     answer: "We prioritize your privacy. All image processing happens locally on your device by default. No images are stored on our servers unless you explicitly consent. Your personal data is encrypted, and we follow data protection regulations. Read our Privacy Policy and Terms of Service for complete details.",
   },
   {
-    question: "What is Guardian SOS?",
-    answer: "Guardian SOS lets you set up emergency contacts (guardians) who can receive instant alerts if you trigger an SOS signal. When activated, designated trusted people get notified immediately with your location and status. It's designed for situations where you need immediate help from people you trust.",
+    question: "What is Trusted Contacts?",
+    answer: "Trusted Contacts lets you set up emergency contacts (guardians) who can receive instant alerts if you trigger an SOS signal. When activated, designated trusted people get notified immediately with your location and status. It's designed for situations where you need immediate help from people you trust.",
   },
   {
     question: "Is this service free?",
@@ -67,10 +63,6 @@ export const SUPPORT_FAQS = [
   {
     question: "What should I do if I find my image online without consent?",
     answer: "First, document the evidence (screenshots, URLs, timestamps). Then use our Safety Audit to confirm the content. File removal requests through the Takedown module following platform-specific procedures. For serious cases like non-consensual intimate images, contact law enforcement and local authorities. Our legal resources can guide you.",
-  },
-  {
-    question: "How often does Safety Audit check for my photos?",
-    answer: "Safety Audit can be set to monitor continuously or on your preferred schedule. You can configure daily, weekly, or manual checks based on your needs. More frequent monitoring helps catch unauthorized content faster.",
   },
 ];
 

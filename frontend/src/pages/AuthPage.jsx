@@ -129,7 +129,7 @@ export default function AuthPage({ mode = "login", onNavigate, onLogin }) {
     <div
       style={{
         minHeight: "100vh",
-        background: "#0a111a",
+        background: t.bg,
         color: t.text,
         fontFamily: "'Courier New', monospace",
         display: "flex",
@@ -139,8 +139,8 @@ export default function AuthPage({ mode = "login", onNavigate, onLogin }) {
       <style>{`
         @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
         @keyframes slideInDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
-        .glass-card { background: rgba(255,255,255,0.02); backdrop-filter: blur(12px); border: 1px solid rgba(26,222,126,0.15); transition: all 0.3s; }
-        .glass-card:hover { background: rgba(255,255,255,0.03); border-color: rgba(26,222,126,0.25); }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--border-subtle); transition: all 0.3s; }
+        .glass-card:hover { background: var(--bg-midnight-light); border-color: var(--mint-glow); }
       `}</style>
       
       <div style={{ position: "fixed", width: 400, height: 400, top: "-10%", right: "-10%", borderRadius: "50%", background: `${t.green}08`, filter: "blur(80px)", pointerEvents: "none" }} />
@@ -215,10 +215,10 @@ export default function AuthPage({ mode = "login", onNavigate, onLogin }) {
             style={{
               borderRadius: 16,
               padding: "40px 40px",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.1)",
-              background: "rgba(255,255,255,0.04)",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.2)",
+              background: t.bgCard,
               backdropFilter: "blur(12px)",
-              border: `1.5px solid rgba(26,222,126,0.2)`,
+              border: `1.5px solid ${t.borderMid}`,
             }}
           >
             {!isLogin && (

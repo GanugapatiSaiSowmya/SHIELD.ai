@@ -342,13 +342,13 @@ export default function FaceVerify({ onVerified, onLogout }) {
         @keyframes laserScan { 0%{top:-10%} 50%{top:100%} 100%{top:-10%} }
         @keyframes dotFill { 0%{background:transparent} 100%{background:currentColor} }
         * { box-sizing:border-box; margin:0; padding:0; }
-        .glass-card { background: rgba(255,255,255,0.02); backdrop-filter: blur(12px); border: 1px solid rgba(26,222,126,0.15); }
+        .glass-card { background: var(--glass-bg); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); }
       `}</style>
 
       <div style={{ position: "fixed", width: 400, height: 400, top: "-10%", right: "-10%", borderRadius: "50%", background: `${t.green}0a`, filter: "blur(80px)", pointerEvents: "none" }} />
 
       {/* Header */}
-      <header style={{ borderBottom: `1px solid rgba(26,222,126,0.1)`, background: `${t.bg}cc`, backdropFilter: "blur(12px)", padding: "0 32px", boxShadow: "0 4px 16px rgba(0,0,0,0.1)" }}>
+      <header style={{ borderBottom: `1px solid ${t.border}`, background: `${t.bg}cc`, backdropFilter: "blur(12px)", padding: "0 32px", boxShadow: "0 4px 16px rgba(0,0,0,0.1)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", alignItems: "center", height: 60 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1 }}>
             <ShieldIcon size={26} pulse />
@@ -359,7 +359,7 @@ export default function FaceVerify({ onVerified, onLogout }) {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
             <ThemeToggle />
-            <button onClick={handleLogout} style={{ background: "transparent", border: `1px solid rgba(26,222,126,0.2)`, color: t.textDim, fontSize: 10, letterSpacing: 1.5, padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontFamily: "'Courier New', monospace", transition: "all 0.2s", hover: { borderColor: t.green, color: t.green } }}>
+            <button onClick={handleLogout} style={{ background: "transparent", border: `1px solid ${t.border}`, color: t.textDim, fontSize: 10, letterSpacing: 1.5, padding: "6px 14px", borderRadius: 6, cursor: "pointer", fontFamily: "'Courier New', monospace", transition: "all 0.2s", hover: { borderColor: t.green, color: t.green } }}>
               LOGOUT
             </button>
           </div>
@@ -544,7 +544,7 @@ export default function FaceVerify({ onVerified, onLogout }) {
                     ? "Your account has been locked for security. Please log out and contact support."
                     : "Please check your camera permissions and try again."}
                 </div>
-                <button onClick={handleLogout} style={{ padding: "12px 36px", borderRadius: 8, border: `1px solid rgba(26,222,126,0.2)`, background: "rgba(255,255,255,0.02)", color: t.textDim, fontSize: 12, cursor: "pointer", fontFamily: "'Courier New', monospace", letterSpacing: 1, transition: "all 0.2s" }}>
+                <button onClick={handleLogout} style={{ padding: "12px 36px", borderRadius: 8, border: `1px solid ${t.border}`, background: t.bgCard, color: t.textDim, fontSize: 12, cursor: "pointer", fontFamily: "'Courier New', monospace", letterSpacing: 1, transition: "all 0.2s" }}>
                   Back to Login
                 </button>
               </div>

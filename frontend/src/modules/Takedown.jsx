@@ -176,7 +176,7 @@ export default function Takedown() {
       <div className="glass-card" style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--border-color)", display: "flex", alignItems: "center", gap: 12 }}>
           <FileText size={20} color="var(--neon-teal)" />
-          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "#fff" }}>EVIDENCE BUNDLE GENERATOR</span>
+          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "var(--text-heading)" }}>EVIDENCE BUNDLE GENERATOR</span>
         </div>
 
         <div style={{ padding: 32, flex: 1 }}>
@@ -199,7 +199,7 @@ export default function Takedown() {
                   </div>
 
                   <div style={{ paddingTop: 6 }}>
-                    <div style={{ fontSize: 14, color: isPast || isActive ? "#fff" : "var(--slate-400)", fontWeight: isActive ? 600 : 400, transition: "color 0.4s" }}>
+                    <div style={{ fontSize: 14, color: isPast || isActive ? "var(--text-heading)" : "var(--slate-400)", fontWeight: isActive ? 600 : 400, transition: "color 0.4s" }}>
                       {s.label}
                     </div>
                     {isActive && <div style={{ fontSize: 12, color: "var(--warning-orange)", marginTop: 4 }}>Processing...</div>}
@@ -253,7 +253,7 @@ export default function Takedown() {
       <div className="glass-card" style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--border-color)", display: "flex", alignItems: "center", gap: 12 }}>
           <Gavel size={20} color="var(--warning-orange)" />
-          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "#fff" }}>CASE DETAILS & ACTIONS</span>
+          <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "var(--text-heading)" }}>CASE DETAILS & ACTIONS</span>
         </div>
 
         <div style={{ padding: 24, flex: 1, display: "flex", flexDirection: "column", gap: 20 }}>
@@ -353,7 +353,7 @@ export default function Takedown() {
       {showPlatformModal && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(10, 15, 26, 0.8)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 999 }} onClick={() => setShowPlatformModal(false)}>
           <div className="glass-card" style={{ padding: 32, maxWidth: 480, width: "100%", borderTop: "4px solid var(--danger-red)" }} onClick={e => e.stopPropagation()}>
-            <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 24, color: "#fff", display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 24, color: "var(--text-heading)", display: "flex", alignItems: "center", gap: 12 }}>
               <Scale size={24} color="var(--danger-red)" />
               TARGET PLATFORMS
             </div>
@@ -367,7 +367,7 @@ export default function Takedown() {
                       if (e.target.checked) setPlatforms([...platforms, platform]);
                       else setPlatforms(platforms.filter((p) => p !== platform));
                     }} style={{ cursor: "pointer", accentColor: "var(--danger-red)" }} />
-                    <span style={{ fontSize: 13, color: platforms.includes(platform) ? "#fff" : "var(--slate-400)" }}>{platform.charAt(0).toUpperCase() + platform.slice(1)}</span>
+                    <span style={{ fontSize: 13, color: platforms.includes(platform) ? "var(--text-heading)" : "var(--slate-400)" }}>{platform.charAt(0).toUpperCase() + platform.slice(1)}</span>
                   </label>
                 ))}
               </div>

@@ -1,13 +1,20 @@
 import { useState } from "react";
-import { HelpCircle, BookOpen, Headset, ChevronDown, ChevronRight, MessageSquare, AlertTriangle, Phone, AlertCircle, CheckCircle } from "lucide-react";
-import { SUPPORT_FAQS, SUPPORT_RESOURCES, SUPPORT_CONTACTS } from "../utils/data";
+import { HelpCircle, Headset, ChevronDown, ChevronRight, MessageSquare, AlertTriangle, Phone, AlertCircle, CheckCircle } from "lucide-react";
+import { SUPPORT_FAQS } from "../utils/data";
 
 export default function SupportHub() {
   const [activeTab, setActiveTab] = useState("faqs");
   const [expandedFaq, setExpandedFaq] = useState(null);
-  const [expandedResource, setExpandedResource] = useState(null);
   const [feedback, setFeedback] = useState("");
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
+
+  // Filter out Safety Audit questions and rename Guardian SOS to Trusted Contacts
+  const processedFaqs = SUPPORT_FAQS
+    .filter(faq => !faq.question.toLowerCase().includes("safety audit"))
+    .map(faq => ({
+      ...faq,
+      question: faq.question.replace(/Guardian SOS/g, "Trusted Contacts")
+    }));
 
   const handleFeedbackSubmit = () => {
     if (feedback.trim()) {
@@ -20,7 +27,6 @@ export default function SupportHub() {
   const getTabIcon = (id) => {
     switch (id) {
       case "faqs": return <HelpCircle size={16} />;
-      case "resources": return <BookOpen size={16} />;
       case "contacts": return <Headset size={16} />;
       default: return null;
     }
@@ -32,7 +38,6 @@ export default function SupportHub() {
       <div style={{ display: "flex", gap: 8, marginBottom: 32, background: "var(--bg-navy-light)", padding: 6, borderRadius: 12, border: "1px solid var(--slate-800)" }}>
         {[
           { id: "faqs", label: "INTEL & FAQs" },
-          { id: "resources", label: "TACTICAL RESOURCES" },
           { id: "contacts", label: "DIRECT COMMS" }
         ].map((tab) => {
           const isActive = activeTab === tab.id;
@@ -62,14 +67,14 @@ export default function SupportHub() {
         {activeTab === "faqs" && (
           <div className="animate-fade-in">
             <div style={{ marginBottom: 24, paddingBottom: 24, borderBottom: "1px dashed var(--slate-800)" }}>
-              <div style={{ fontSize: 18, color: "#fff", fontWeight: 700, marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ fontSize: 18, color: "var(--text-heading)", fontWeight: 700, marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
                 <HelpCircle size={20} color="var(--neon-teal)" />
                 KNOWLEDGE BASE
               </div>
             </div>
             
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {SUPPORT_FAQS.map((faq, idx) => {
+              {processedFaqs.map((faq, idx) => {
                 const isExpanded = expandedFaq === idx;
                 return (
                   <div
@@ -85,11 +90,9 @@ export default function SupportHub() {
                       style={{
                         width: "100%", padding: "16px 20px", background: "transparent", border: "none",
                         cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between",
-                        color: isExpanded ? "#fff" : "var(--slate-300)", fontSize: 14, fontWeight: isExpanded ? 600 : 500,
+                        color: isExpanded ? "var(--text-heading)" : "var(--slate-300)", fontSize: 14, fontWeight: isExpanded ? 600 : 500,
                         textAlign: "left", transition: "all 0.2s"
                       }}
-                      onMouseEnter={e => !isExpanded && (e.currentTarget.style.color = "#fff")}
-                      onMouseLeave={e => !isExpanded && (e.currentTarget.style.color = "var(--slate-300)")}
                     >
                       {faq.question}
                       {isExpanded ? <ChevronDown size={18} color="var(--neon-teal)" /> : <ChevronRight size={18} color="var(--slate-500)" />}
@@ -106,102 +109,9 @@ export default function SupportHub() {
           </div>
         )}
 
-        {/* Learning Resources Tab */}
-        {activeTab === "resources" && (
-          <div className="animate-fade-in">
-            <div style={{ marginBottom: 24, paddingBottom: 24, borderBottom: "1px dashed var(--slate-800)" }}>
-              <div style={{ fontSize: 18, color: "#fff", fontWeight: 700, marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
-                <BookOpen size={20} color="var(--neon-teal)" />
-                TACTICAL RESOURCES
-              </div>
-              <p style={{ color: "var(--slate-400)", fontSize: 13, lineHeight: 1.6, maxWidth: 600 }}>
-              </p>
-            </div>
-            
-            <div style={{ display: "grid", gap: 16 }}>
-              {SUPPORT_RESOURCES.map((resource, idx) => {
-                const isExpanded = expandedResource === idx;
-                return (
-                  <div
-                    key={idx}
-                    className="glass-card"
-                    style={{
-                      border: `1px solid ${isExpanded ? "var(--neon-teal)" : "var(--slate-800)"}`,
-                      padding: 20, cursor: "pointer", transition: "all 0.3s",
-                      background: isExpanded ? "var(--neon-teal-dim)" : "var(--bg-navy-light)"
-                    }}
-                    onClick={() => setExpandedResource(isExpanded ? null : idx)}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--neon-teal)"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = isExpanded ? "var(--neon-teal)" : "var(--slate-800)"; }}
-                  >
-                    <div style={{ display: "flex", gap: 16 }}>
-                      <div style={{ fontSize: 24, padding: 12, background: "rgba(0,0,0,0.2)", borderRadius: 8, height: "fit-content" }}>
-                        {resource.icon}
-                      </div>
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 6 }}>
-                          <div style={{ fontSize: 15, fontWeight: 600, color: "#fff" }}>{resource.title}</div>
-                          <div className="mono" style={{ fontSize: 10, color: "var(--neon-teal)", padding: "4px 8px", border: "1px solid var(--neon-teal)", borderRadius: 4, letterSpacing: 1 }}>
-                            {resource.category.toUpperCase()}
-                          </div>
-                        </div>
-                        <div style={{ color: "var(--slate-400)", fontSize: 13, lineHeight: 1.6 }}>
-                          {resource.description}
-                        </div>
-                        
-                        {isExpanded && (
-                          <div className="animate-fade-in" style={{ marginTop: 16, paddingTop: 16, borderTop: "1px dashed var(--slate-700)", fontSize: 13, color: "var(--slate-300)", lineHeight: 1.7 }}>
-                            {resource.details}
-                          </div>
-                        )}
-                        
-                        <div style={{ marginTop: 12, fontSize: 12, color: "var(--neon-teal)", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
-                          {isExpanded ? "CLOSE BRIEFING" : "EXPAND BRIEFING"} {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
         {/* Contact & Support Tab */}
         {activeTab === "contacts" && (
           <div className="animate-fade-in">
-            <div style={{ marginBottom: 40 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: 1, marginBottom: 20, color: "var(--neon-teal)", display: "flex", alignItems: "center", gap: 8 }}>
-                <Headset size={18} /> DIRECT COMMS CHANNELS
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-                {SUPPORT_CONTACTS.map((contact, idx) => (
-                  <a
-                    key={idx}
-                    href={contact.link}
-                    target={contact.external ? "_blank" : "_self"}
-                    rel="noopener noreferrer"
-                    className="glass-card"
-                    style={{
-                      padding: 20, textDecoration: "none", transition: "all 0.3s",
-                      display: "flex", flexDirection: "column", gap: 12
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--neon-teal)"; e.currentTarget.style.transform = "translateY(-2px)"; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-color)"; e.currentTarget.style.transform = "translateY(0)"; }}
-                  >
-                    <div style={{ fontSize: 24 }}>{contact.icon}</div>
-                    <div>
-                      <div style={{ fontSize: 14, fontWeight: 600, color: "#fff", marginBottom: 6 }}>{contact.label}</div>
-                      <div style={{ fontSize: 12, color: "var(--slate-400)", lineHeight: 1.5, marginBottom: 16 }}>{contact.description}</div>
-                    </div>
-                    <div className="mono" style={{ fontSize: 11, color: "var(--neon-teal)", fontWeight: 700, marginTop: "auto" }}>
-                      &gt; {contact.cta.toUpperCase()}
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-
             {/* Emergency Resources */}
             <div style={{ marginBottom: 40 }}>
               <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: 1, marginBottom: 20, color: "var(--danger-red)", display: "flex", alignItems: "center", gap: 8 }}>
@@ -227,7 +137,7 @@ export default function SupportHub() {
                   <div style={{ fontSize: 13, color: "var(--slate-300)", lineHeight: 1.6 }}>
                     For 24/7 covert crisis support:
                   </div>
-                  <div className="mono" style={{ marginTop: 12, padding: 12, background: "rgba(0,0,0,0.3)", borderRadius: 6, color: "var(--warning-orange)", textAlign: "center", fontSize: 14 }}>
+                  <div className="mono" style={{ marginTop: 12, padding: 12, background: "var(--bg-midnight-light)", borderRadius: 6, color: "var(--warning-orange)", textAlign: "center", fontSize: 14 }}>
                     Text "SAFETY" to 741741
                   </div>
                 </div>
@@ -236,7 +146,7 @@ export default function SupportHub() {
 
             {/* Feedback Form */}
             <div style={{ paddingTop: 32, borderTop: "1px dashed var(--slate-800)" }}>
-              <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: 1, marginBottom: 16, color: "#fff", display: "flex", alignItems: "center", gap: 8 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, letterSpacing: 1, marginBottom: 16, color: "var(--text-heading)", display: "flex", alignItems: "center", gap: 8 }}>
                 <MessageSquare size={18} color="var(--neon-teal)" /> TRANSMIT FEEDBACK
               </div>
               

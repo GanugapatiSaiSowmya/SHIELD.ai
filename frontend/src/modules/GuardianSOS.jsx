@@ -130,7 +130,7 @@ export default function GuardianSOS() {
 
   const inputStyle = {
     flex: 1, padding: "12px 16px", borderRadius: 8, fontSize: 13,
-    background: "var(--bg-navy)", color: "#fff", border: `1px solid var(--slate-800)`,
+    background: "var(--bg-navy)", color: "var(--text-main)", border: `1px solid var(--slate-800)`,
     outline: "none", transition: "border 0.2s"
   };
 
@@ -142,7 +142,7 @@ export default function GuardianSOS() {
         <div className="glass-card" style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--border-color)", display: "flex", alignItems: "center", gap: 12 }}>
             <Users size={20} color="var(--neon-teal)" />
-            <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "#fff" }}>TRUSTED CIRCLE</span>
+            <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "var(--text-heading)" }}>TRUSTED CIRCLE</span>
           </div>
 
           <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
@@ -182,7 +182,7 @@ export default function GuardianSOS() {
                     </div>
                   ) : (
                     <>
-                      <div style={{ fontSize: 15, color: "#fff", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
+                      <div style={{ fontSize: 15, color: "var(--text-heading)", fontWeight: 600, display: "flex", alignItems: "center", gap: 8 }}>
                         {g.name}
                         {/* STATUS DOT */}
                         <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--neon-teal)", boxShadow: "0 0 8px var(--neon-teal)" }} />
@@ -247,12 +247,12 @@ export default function GuardianSOS() {
         <div className="glass-card" style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "20px 24px", borderBottom: "1px solid var(--border-color)", display: "flex", alignItems: "center", gap: 12 }}>
             <ShieldAlert size={20} color="var(--danger-red)" />
-            <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "#fff" }}>EMERGENCY OVERRIDE</span>
+            <span style={{ fontSize: 14, fontWeight: 600, letterSpacing: 2, color: "var(--text-heading)" }}>EMERGENCY OVERRIDE</span>
           </div>
           
           <div style={{ padding: 40, flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
             <div style={{ textAlign: "center", marginBottom: 40 }}>
-              <div style={{ fontSize: 24, fontWeight: 700, color: "#fff", marginBottom: 8 }}>GUARDIAN PROTOCOL</div>
+              <div style={{ fontSize: 24, fontWeight: 700, color: "var(--text-heading)", marginBottom: 8 }}>GUARDIAN PROTOCOL</div>
               <div style={{ fontSize: 14, color: "var(--slate-400)", maxWidth: 300, margin: "0 auto", lineHeight: 1.6 }}>
                 Transmits immediate distress signal with location data to all initialized contacts.
               </div>

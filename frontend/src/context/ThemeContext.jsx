@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const ThemeContext = createContext();
 
@@ -8,6 +8,16 @@ const MIDNIGHT = "#0a111a";
 export function ThemeProvider({ children }) {
   const [dark, setDark] = useState(true);
   const toggle = () => setDark((d) => !d);
+
+  useEffect(() => {
+    if (dark) {
+      document.documentElement.classList.remove("light");
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
+    }
+  }, [dark]);
 
   const t = dark
     ? {

@@ -1,29 +1,55 @@
-# Python junk
-backend/venv/
-backend/__pycache__/
-*.pyc
-
-# React junk
-frontend/node_modules/
-frontend/dist/
-
-# Mac junk
-.DS_Store
-
-# Environment variables (secrets)
+# Environment & Secrets
 .env
-# Python libraries
-backend/venv/
-backend/__pycache__/
-backend/uploads/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+Backend/.env
+frontend/.env
 
-# React libraries
+# Python & Django
+Backend/__pycache__/
+Backend/venv/
+venv/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+pip-log.txt
+pip-delete-this-directory.txt
+.toast
+.cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Local SQLite Databases and temporary uploads
+Backend/*.db
+Backend/*.db-journal
+Backend/uploads/
+!Backend/uploads/.gitkeep
+
+# Node.js & React (Vite)
 frontend/node_modules/
 frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/stats.html
 
-# System files
+# IDEs & System Files
 .DS_Store
-
-venv/
-__pycache__/
-*.pyc
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

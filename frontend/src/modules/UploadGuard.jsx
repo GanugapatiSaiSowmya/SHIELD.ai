@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, Crosshair, AlertTriangle, Fingerprint, Lock, Download } from "lucide-react";
 import { useToast } from "../context/ToastContext";
 
+// Ensure SCAN_PROTOCOLS is defined for the mapping logic
 const SCAN_PROTOCOLS = [
   { id: "exif", label: "EXIF Metadata Purge", duration: 1200 },
   { id: "telemetry", label: "Stripping Telemetry", duration: 1600 },
@@ -62,7 +63,9 @@ export default function UploadGuard() {
   };
 
   const handleDrop = async (e) => {
-    e.preventDefault();
+    if (e.target.files || e.dataTransfer) {
+      e.preventDefault();
+    }
     setDragging(false);
     const selectedFile = e.dataTransfer?.files?.[0] || e.target.files?.[0];
     if (!selectedFile) return;
@@ -122,55 +125,49 @@ export default function UploadGuard() {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col gap-6 pb-10">
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-2">
-        <Crosshair size={22} className="text-[#2dd4bf]" />
-        <div>
-          <h3 className="text-lg font-bold tracking-widest text-white">NEURAL PROTECTION INTERFACE</h3>
-          <p className="text-xs text-slate-500 mono mt-1">Deepfake / EXIF sandbox · local processing only</p>
-        </div>
-      </motion.div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <motion.div layout className="glass-card glass-card-mint flex flex-col overflow-hidden">
-          <div className="px-6 py-5 border-b border-white/5 flex items-center gap-3">
-            <Fingerprint size={20} className="text-[#2dd4bf]" />
-            <span className="text-sm font-semibold tracking-widest text-white">SCANNER VIEWPORT</span>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6"> {/* Reduced gap from 8 to 6 */}
+        
+        {/* SCANNER CARD */}
+        <motion.div layout className="glass-card glass-card-mint flex flex-col overflow-hidden max-w-[500px]">
+          <div className="px-5 py-4 border-b border-white/5 flex items-center gap-3"> {/* Reduced padding */}
+            <Fingerprint size={18} className="text-[#2dd4bf]" />
+            <span className="text-xs font-semibold tracking-widest text-white">SCANNER VIEWPORT</span>
           </div>
 
-          <div className="p-6 flex-1 flex flex-col">
+          <div className="pt-8 px-5 pb-5 flex-1 flex flex-col">
             <label
               onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
               onDragLeave={() => setDragging(false)}
               onDrop={handleDrop}
-              className={`flex-1 min-h-[280px] rounded-xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all relative overflow-hidden ${
+              className={`flex-1 min-h-[220px] rounded-xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all relative overflow-hidden ${
                 dragging ? "border-[#2dd4bf] bg-[#2dd4bf]/10" : "border-slate-800 bg-[#121c2a]/80 hover:border-[#2dd4bf]/40"
-              }`}
+              }`} // min-h reduced from 280px to 220px
             >
               <input type="file" accept="image/*" onChange={handleDrop} className="hidden" />
               {previewUrl ? (
                 <>
-                  <img src={previewUrl} alt="Preview" className="max-w-full max-h-60 rounded-lg object-contain z-10" />
+                  <img src={previewUrl} alt="Preview" className="max-w-full max-h-48 rounded-lg object-contain z-10" />
                   {analyzing && <div className="animate-scan-line z-20" />}
                 </>
               ) : (
-                <div className="text-center p-8">
-                  <Fingerprint size={48} className="text-slate-500 mx-auto mb-4" />
-                  <p className="text-slate-300 font-medium mb-2">Drop target imagery here</p>
-                  <p className="text-xs text-slate-500 mono">Initialize deepfake &amp; EXIF neural scan</p>
+                <div className="text-center p-6">
+                  <Fingerprint size={40} className="text-slate-500 mx-auto mb-3" />
+                  <p className="text-slate-300 font-medium text-sm mb-1">Drop target imagery here</p>
+                  <p className="text-[10px] text-slate-500 mono">Initialize deepfake &amp; EXIF neural scan</p>
                 </div>
               )}
             </label>
 
             <AnimatePresence>
               {analyzing && (
-                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0 }} className="mt-6 space-y-4">
-                  <motion.div className="flex items-center gap-3 text-[#2dd4bf] text-sm tracking-wide">
-                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} className="w-4 h-4 rounded-full border-2 border-dashed border-[#2dd4bf]" />
+                <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0 }} className="mt-4 space-y-3">
+                  <motion.div className="flex items-center gap-3 text-[#2dd4bf] text-xs tracking-wide">
+                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 2, repeat: Infinity, ease: "linear" }} className="w-3 h-3 rounded-full border-2 border-dashed border-[#2dd4bf]" />
                     NEURAL NETWORK ANALYZING…
                   </motion.div>
                   {SCAN_PROTOCOLS.map((protocol, i) => (
-                    <motion.div key={protocol.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }} className="space-y-1.5">
-                      <div className="flex justify-between mono text-[11px]">
+                    <motion.div key={protocol.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }} className="space-y-1">
+                      <div className="flex justify-between mono text-[10px]">
                         <span className="text-slate-400">{protocol.label.toUpperCase()}</span>
                         <span className="text-[#2dd4bf]">{protocolProgress[protocol.id] || 0}%</span>
                       </div>
@@ -190,18 +187,19 @@ export default function UploadGuard() {
           </div>
         </motion.div>
 
+        {/* RESULTS / AWAITING DATA CARD */}
         <div className="flex flex-col gap-6">
           {analyzed ? (
             <>
-              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-6 border-t-4" style={{ borderTopColor: riskScore > 70 ? "var(--danger-red)" : "var(--neon-teal)" }}>
-                <div className="flex items-center gap-6">
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-5 border-t-4" style={{ borderTopColor: riskScore > 70 ? "var(--danger-red)" : "var(--neon-teal)" }}>
+                <div className="flex items-center gap-5">
                   <PrivacyGauge score={riskScore} />
                   <div>
-                    <h3 className="text-lg text-white mb-2 flex items-center gap-2">
-                      {riskScore > 70 ? <AlertTriangle size={20} className="text-rose-500" /> : <ShieldCheck size={20} className="text-[#2dd4bf]" />}
+                    <h3 className="text-md text-white mb-1 flex items-center gap-2">
+                      {riskScore > 70 ? <AlertTriangle size={18} className="text-rose-500" /> : <ShieldCheck size={18} className="text-[#2dd4bf]" />}
                       SECURITY AUDIT COMPLETE
                     </h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">
+                    <p className="text-xs text-slate-400 leading-relaxed">
                       {riskScore > 70 ? "High risk elements detected. Immediate purging recommended." : "Threat level acceptable. Defensive measures applied."}
                     </p>
                   </div>
@@ -209,25 +207,25 @@ export default function UploadGuard() {
               </motion.div>
 
               <div className="grid grid-cols-2 gap-4">
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="glass-card p-5 bg-[#121c2a]/60">
-                  <div className="text-xs font-bold tracking-widest text-amber-500 mb-4 border-b border-white/5 pb-2">PRIVACY TRIGGERS</div>
-                  <ul className="space-y-3 text-xs text-slate-300">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="glass-card p-4 bg-[#121c2a]/60">
+                  <div className="text-[10px] font-bold tracking-widest text-amber-500 mb-3 border-b border-white/5 pb-2">PRIVACY TRIGGERS</div>
+                  <ul className="space-y-2 text-[11px] text-slate-300">
                     {gpsFound && <li><span className="text-rose-500 mr-2">⨯</span>EXIF Location: {realGps}</li>}
-                    {deepfake?.is_deepfake && <li><span className="text-rose-500 mr-2">⨯</span>AI Manipulation Detected</li>}
-                    {!gpsFound && !deepfake?.is_deepfake && <li className="text-slate-500">No critical triggers.</li>}
+                    {deepfake?.is_deepfake && <li><span className="text-rose-500 mr-2">⨯</span>AI Manipulation</li>}
+                    {!gpsFound && !deepfake?.is_deepfake && <li className="text-slate-500 italic">No critical triggers.</li>}
                   </ul>
                 </motion.div>
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="glass-card p-5 bg-[#121c2a]/60">
-                  <motion.div className="text-xs font-bold tracking-widest text-[#2dd4bf] mb-4 border-b border-white/5 pb-2">DEFENSE PLAN</motion.div>
-                  <ul className="space-y-3 text-xs text-slate-300">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="glass-card p-4 bg-[#121c2a]/60">
+                  <motion.div className="text-[10px] font-bold tracking-widest text-[#2dd4bf] mb-3 border-b border-white/5 pb-2">DEFENSE PLAN</motion.div>
+                  <ul className="space-y-2 text-[11px] text-slate-300">
                     <li><span className="text-[#2dd4bf] mr-2">✓</span>Metadata Stripped</li>
-                    <li><span className="text-[#2dd4bf] mr-2">✓</span>Adversarial Noise Added</li>
+                    <li><span className="text-[#2dd4bf] mr-2">✓</span>Adversarial Noise</li>
                   </ul>
                 </motion.div>
               </div>
 
               <motion.button
-                onClick={(e) => {
+                onClick={() => {
                   if (protectedUrl) {
                     const a = document.createElement("a");
                     a.href = protectedUrl;
@@ -235,29 +233,25 @@ export default function UploadGuard() {
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
-                  } else {
-                    showToast("Protected file is being prepared. Please try again.", "alert");
                   }
                 }}
                 disabled={!protectedUrl}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                whileHover={{ scale: protectedUrl ? 1.02 : 1 }}
-                className={`flex items-center justify-center gap-3 py-4 px-8 font-bold tracking-widest text-sm rounded-lg transition-all ${
+                className={`flex items-center justify-center gap-3 py-3 px-6 font-bold tracking-widest text-xs rounded-lg transition-all ${
                   protectedUrl 
-                    ? "bg-[#2dd4bf] text-slate-900 cursor-pointer shadow-lg hover:shadow-xl" 
+                    ? "bg-[#2dd4bf] text-slate-900 cursor-pointer shadow-lg hover:brightness-110" 
                     : "bg-slate-700 text-slate-500 cursor-not-allowed opacity-50"
                 }`}
               >
-                <Download size={30} strokeWidth={2.5} />
-                <span>EXECUTE PURGE &amp; SECURE DOWNLOAD</span>
+                <Download size={20} strokeWidth={2.5} />
+                <span>EXECUTE PURGE &amp; DOWNLOAD</span>
               </motion.button>
             </>
           ) : !analyzing && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-card flex flex-col items-center justify-center min-h-[380px] gap-4 text-center bg-[#121c2a]/60">
-              <Lock size={48} className="text-slate-800" />
-              <p className="text-sm font-bold tracking-[0.2em] text-slate-500">AWAITING DATA</p>
-              <p className="text-xs text-slate-600 max-w-[220px]">Upload imagery to initialize security audit and cloaking protocols</p>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass-card flex flex-col items-center justify-center min-h-[315px] gap-3 text-center bg-[#121c2a]/60">
+              {/* min-h reduced from 380px to 315px */}
+              <Lock size={40} className="text-slate-800" />
+              <p className="text-xs font-bold tracking-[0.2em] text-slate-500 uppercase">Awaiting Data</p>
+              <p className="text-[10px] text-slate-600 max-w-[180px]">Upload imagery to initialize security audit and cloaking protocols</p>
             </motion.div>
           )}
         </div>

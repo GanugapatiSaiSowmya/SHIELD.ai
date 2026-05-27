@@ -8,6 +8,135 @@ import { useToast } from "../context/ToastContext";
 const API = "http://127.0.0.1:8000";
 const MINT = "#2dd4bf";
 
+const S = {
+  card: {
+    background: "var(--glass-bg)",
+    backdropFilter: "blur(24px)",
+    WebkitBackdropFilter: "blur(24px)",
+    border: "1px solid var(--border-subtle)",
+    borderRadius: 12,
+    boxShadow: "0 0 24px rgba(45, 212, 191, 0.06)",
+    padding: "24px 32px", // Reduced from 32px 40px
+  },
+  heading: {
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 14, // Slightly smaller
+    fontWeight: 700,
+    color: "var(--mint)",
+    letterSpacing: "0.12em",
+    marginBottom: 16, // Reduced from 20
+  },
+  toggleRow: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 20,
+    padding: "12px 20px", // Reduced from 16px 24px
+    borderRadius: 10,
+    background: "var(--bg-midnight-light)",
+    border: "1px solid var(--border-subtle)",
+    marginBottom: 16, // Reduced from 20
+  },
+  toggleLabel: {
+    fontSize: 13, // Slightly smaller
+    fontWeight: 600,
+    color: "var(--text-heading)",
+    marginBottom: 2, // Tightened
+  },
+  toggleSub: {
+    fontSize: 11, // Slightly smaller
+    color: "var(--slate-500)",
+    lineHeight: 1.4,
+  },
+  fieldWrap: {
+    marginBottom: 12, // Reduced from 18 - very tight vertical stack
+  },
+  label: {
+    display: "block",
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 10, // Smaller
+    fontWeight: 700,
+    fontStyle: "italic",
+    letterSpacing: "0.22em",
+    color: "var(--mint)",
+    marginBottom: 4, // Minimal gap to input
+  },
+  input: {
+    width: "100%",
+    padding: "10px 14px", // Reduced from 12px
+    borderRadius: 6,
+    background: "var(--bg-midnight-light)",
+    color: "var(--text-main)",
+    border: "1px solid var(--border-subtle)",
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 13,
+    outline: "none",
+    transition: "border-color 0.2s",
+  },
+  hint: {
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 10,
+    color: "var(--slate-500)",
+    marginTop: 4,
+    lineHeight: 1.4,
+  },
+  saveDivider: {
+    marginTop: 16, // Reduced from 24
+    paddingTop: 16,
+    borderTop: "1px solid var(--border-subtle)",
+  },
+  saveBtn: {
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 10,
+    letterSpacing: "0.14em",
+    fontWeight: 700,
+    padding: "12px 28px",
+    borderRadius: 6,
+    background: "var(--mint)",
+    color: "var(--bg-midnight)",
+    border: "none",
+    cursor: "pointer",
+  },
+  tabBar: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 12,
+    borderBottom: "1px solid var(--border-subtle)",
+    paddingBottom: 16, // Reduced from 24
+    marginBottom: 24, // Reduced from 32
+  },
+  tabBtn: (active) => ({
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    padding: "10px 16px",
+    borderRadius: 6,
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 10,
+    letterSpacing: "0.1em",
+    fontWeight: 600,
+    border: active ? "1px solid var(--mint-glow)" : "1px solid var(--border-subtle)",
+    background: active ? "var(--mint-dim)" : "transparent",
+    color: active ? "var(--mint)" : "var(--slate-500)",
+    cursor: "pointer",
+    transition: "all 0.2s",
+  }),
+  th: {
+    fontFamily: "JetBrains Mono, monospace",
+    fontSize: 10,
+    fontWeight: 600,
+    color: "var(--slate-500)",
+    paddingBottom: 8,
+    paddingLeft: 12,
+    textAlign: "left",
+    borderBottom: "1px solid var(--border-subtle)",
+  },
+  td: {
+    padding: "10px 12px",
+    borderBottom: "1px solid var(--border-subtle)",
+  },
+};
+
 export default function Settings() {
   const { showToast } = useToast();
   const token = localStorage.getItem("token");
@@ -60,58 +189,46 @@ export default function Settings() {
   };
 
   const tabs = [
-    { id: "stealth", label: "Stealth Protocols", icon: Lock },
-    { id: "logs", label: "Access Logs", icon: FileText },
+    { id: "stealth", label: "Stealth Protocols", Icon: Lock },
+    { id: "logs",    label: "Access Logs",       Icon: FileText },
   ];
 
-  const inputClass = "w-full px-4 py-3.5 rounded-lg bg-[#121c2a] text-slate-200 border border-white/10 mono text-sm focus:border-[#2dd4bf]/50 focus:outline-none transition-colors";
-  const labelClass = "block text-[11px] mono text-[#2dd4bf] font-bold italic tracking-widest mb-4";
+  const decoyHint =
+    decoySkin === "calculator" ? "Calculator: type key and press =." :
+    decoySkin === "weather"    ? "Weather: type key in search." :
+    decoySkin === "news"       ? "News: type key in search." :
+                                 "Notes: type key in title/body, tap (+).";
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-10 max-w-2xl">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ maxWidth: 680 }}>
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-4 border-b border-white/5 pb-6">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <motion.button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2.5 px-5 py-3 rounded-lg mono text-xs tracking-widest font-semibold border transition-colors ${
-                active
-                  ? "border-[#2dd4bf]/40 bg-[#2dd4bf]/10 text-[#2dd4bf]"
-                  : "border-white/5 text-slate-500 hover:text-slate-300"
-              }`}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Icon size={16} />
-              {tab.label.toUpperCase()}
-            </motion.button>
-          );
-        })}
+      <div style={S.tabBar}>
+        {tabs.map(({ id, label, Icon }) => (
+          <motion.button
+            key={id}
+            type="button"
+            onClick={() => setActiveTab(id)}
+            style={S.tabBtn(activeTab === id)}
+            whileTap={{ scale: 0.97 }}
+          >
+            <Icon size={14} strokeWidth={1.5} />
+            {label.toUpperCase()}
+          </motion.button>
+        ))}
       </div>
 
-      {/* Stealth tab */}
       {activeTab === "stealth" && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card glass-card-mint p-10 md:p-14"
+          style={S.card}
         >
-          <h2 className="text-lg font-bold text-[#2dd4bf] tracking-wide mb-10 mono">
-            STEALTH PROTOCOLS
-          </h2>
+          <h2 style={S.heading}>STEALTH PROTOCOLS</h2>
 
-          {/* Stealth mode toggle row */}
-          <div className="flex items-center justify-between mb-12 p-6 rounded-xl bg-white/[0.02] border border-white/5 gap-6">
+          <div style={S.toggleRow}>
             <div>
-              <p className="text-sm font-semibold text-white">Stealth Mode</p>
-              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
-                Hide SHIELD.AI behind a decoy application
-              </p>
+              <p style={S.toggleLabel}>Stealth Mode</p>
+              <p style={S.toggleSub}>Hide SHIELD.AI behind a decoy</p>
             </div>
             <Toggle value={stealthEnabled} onChange={setStealthEnabled} activeColor={MINT} />
           </div>
@@ -120,31 +237,29 @@ export default function Settings() {
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
-              className="space-y-0"
+              style={{ overflow: "hidden" }}
             >
-              {/* Security level */}
-              <div className="mb-20">
-                <label className={labelClass}>SECURITY LEVEL</label>
+              <div style={S.fieldWrap}>
+                <label style={S.label}>SECURITY LEVEL</label>
                 <select
                   value={stealthLevel}
                   onChange={(e) => setStealthLevel(Number(e.target.value))}
-                  className={inputClass}
+                  style={S.input}
                 >
-                  <option value={1}>Level 1 — Standard login</option>
-                  <option value={2}>Level 2 (Hidden) — Decoy unlocks normal login</option>
-                  <option value={3}>Level 3 (Hidden) — Decoy unlocks biometric verify</option>
+                  <option value={1}>Level 1 — Standard</option>
+                  <option value={2}>Level 2 — Hidden Decoy</option>
+                  <option value={3}>Level 3 — Hidden + Biometric</option>
                 </select>
               </div>
 
               {(stealthLevel === 2 || stealthLevel === 3) && (
                 <>
-                  {/* Decoy skin */}
-                  <div className="mb-20">
-                    <label className={labelClass}>DECOY SKIN</label>
+                  <div style={S.fieldWrap}>
+                    <label style={S.label}>DECOY SKIN</label>
                     <select
                       value={decoySkin}
                       onChange={(e) => setDecoySkin(e.target.value)}
-                      className={inputClass}
+                      style={S.input}
                     >
                       <option value="calculator">Calculator App</option>
                       <option value="weather">Weather App</option>
@@ -153,92 +268,81 @@ export default function Settings() {
                     </select>
                   </div>
 
-                  {/* Secret decoy key */}
-                  <div className="mb-10">
-                    <label className={labelClass}>SECRET DECOY KEY</label>
+                  <div style={S.fieldWrap}>
+                    <label style={S.label}>SECRET DECOY KEY</label>
                     <input
                       type="password"
-                      placeholder="Leave blank to keep current key"
+                      placeholder="Leave blank to keep current"
                       value={newSecretKey}
                       onChange={(e) => setNewSecretKey(e.target.value)}
-                      className={inputClass}
+                      style={S.input}
                     />
-                    <p className="text-[11px] text-slate-600 mt-3 leading-relaxed">
-                      {decoySkin === "calculator"
-                        ? "For Calculator: Type key and press =."
-                        : decoySkin === "weather" || decoySkin === "news"
-                        ? "Weather/News: search bar"
-                        : "Notes: title/body + save"}
-                    </p>
+                    <p style={S.hint}>{decoyHint}</p>
                   </div>
                 </>
               )}
             </motion.div>
           )}
 
-          {/* Save button */}
-          <motion.button
-            type="button"
-            onClick={saveStealth}
-            disabled={stealthSaving}
-            className="mt-6 mono text-xs tracking-widest px-8 py-3.5 rounded-md bg-[#2dd4bf] text-[#0a111a] font-bold disabled:opacity-50"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            {stealthSaving ? "SAVING…" : "SAVE PROTOCOLS"}
-          </motion.button>
+          <div style={S.saveDivider}>
+            <motion.button
+              type="button"
+              onClick={saveStealth}
+              disabled={stealthSaving}
+              style={{ ...S.saveBtn, opacity: stealthSaving ? 0.5 : 1, cursor: stealthSaving ? "not-allowed" : "pointer" }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              {stealthSaving ? "SAVING…" : "SAVE PROTOCOLS"}
+            </motion.button>
+          </div>
         </motion.div>
       )}
 
-      {/* Logs tab */}
       {activeTab === "logs" && (
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-card p-10 md:p-14 overflow-x-auto"
+          style={{ ...S.card, overflowX: "auto" }}
         >
-          <h2 className="text-lg font-bold text-[#2dd4bf] tracking-wide mb-10 mono">
-            ACCESS LOGS
-          </h2>
+          <h2 style={S.heading}>ACCESS LOGS</h2>
 
           {logsLoading ? (
-            <p className="text-slate-500 mono text-sm animate-pulse">Loading logs…</p>
+            <p style={{ fontFamily: "JetBrains Mono, monospace", fontSize: 12, color: "#64748b" }}>
+              Loading logs…
+            </p>
           ) : (
-            <table className="w-full text-sm border-collapse">
+            <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
-                <tr className="border-b border-white/10 text-slate-500 mono text-xs tracking-wider text-left">
-                  <th className="pb-5 px-3">Timestamp</th>
-                  <th className="pb-5 px-3">Event</th>
-                  <th className="pb-5 px-3">Status</th>
-                  <th className="pb-5 px-3">IP</th>
+                <tr>
+                  {["Timestamp", "Event", "Status", "IP"].map((h) => (
+                    <th key={h} style={S.th}>{h}</th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
                 {logs.map((log) => (
-                  <motion.tr
-                    key={log.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="border-b border-white/5"
-                  >
-                    <td className="py-5 px-3 text-slate-400 mono text-xs">
-                      {new Date(log.timestamp).toLocaleString()}
+                  <motion.tr key={log.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <td style={{ ...S.td, fontFamily: "JetBrains Mono, monospace", fontSize: 10, color: "var(--slate-400)" }}>
+                      {new Date(log.timestamp).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })}
                     </td>
-                    <td className="py-5 px-3 text-slate-300">{log.event_type}</td>
-                    <td className={`py-5 px-3 ${log.status === "success" ? "text-[#2dd4bf]" : "text-rose-500"}`}>
-                      <span className="flex items-center gap-1.5">
-                        {log.status === "success" ? <CheckCircle size={14} /> : <XCircle size={14} />}
+                    <td style={{ ...S.td, color: "var(--text-main)", fontSize: 12 }}>
+                      {log.event_type}
+                    </td>
+                    <td style={{ ...S.td, color: log.status === "success" ? "var(--mint)" : "var(--rose-alert)" }}>
+                      <span style={{ display: "flex", alignItems: "center", gap: 4, fontFamily: "JetBrains Mono, monospace", fontSize: 11 }}>
+                        {log.status === "success" ? <CheckCircle size={12} /> : <XCircle size={12} />}
                         {log.status}
                       </span>
                     </td>
-                    <td className="py-5 px-3 text-slate-500 mono text-xs">
+                    <td style={{ ...S.td, fontFamily: "JetBrains Mono, monospace", fontSize: 10, color: "var(--slate-500)" }}>
                       {log.ip_address || "Unknown"}
                     </td>
                   </motion.tr>
                 ))}
                 {logs.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="py-12 text-center text-slate-600 mono text-sm">
+                    <td colSpan={4} style={{ padding: "24px 12px", textAlign: "center", fontFamily: "JetBrains Mono, monospace", fontSize: 12, color: "#475569" }}>
                       No access logs found.
                     </td>
                   </tr>
