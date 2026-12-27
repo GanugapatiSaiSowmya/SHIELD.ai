@@ -30,6 +30,8 @@ Backend/*.db
 Backend/*.db-journal
 Backend/uploads/
 !Backend/uploads/.gitkeep
+Backend/PyWhatKit_DB.txt
+Backend/sos_db.json
 
 # Node.js & React (Vite)
 frontend/node_modules/
@@ -52,4 +54,4 @@ Thumbs.db
 *.ntvs*
 *.njsproj
 *.sln
-*.sw?
+*.sw?
